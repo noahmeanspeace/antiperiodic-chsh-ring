@@ -1,0 +1,9 @@
+# Core certificate verifier (`verify.py`) uses Python 3.10+ standard library only.
+# Optional dependencies for generator/probe scripts and test suites:
+numpy
+scipy
+sympy
+cvxpy
+clarabel
+python-flint
+pytest

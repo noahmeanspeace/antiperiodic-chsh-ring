@@ -1,0 +1,581 @@
+{
+  "purpose": "Exploratory finite outer-relaxation optima and physical comparisons. All numbers are floating point, with no certified bound.",
+  "input": "Only <H_m> >= beta-epsilon; H_m=sum_ij integer_weights[i,j] A_i B_j/(2m). No marginal or individual correlator data.",
+  "swap": "On both sides Z=M0, X=sign(M1+M2) for m=3 (sign(0)=+1), X=M2 for m=4. K0=(I+Z)/2, K1=X(I-Z)/2, append output bit 0/1 for these two rows. Bob post-rotates by R_y(theta).",
+  "fidelity": "Squared overlap <Phi+|rho_out|Phi+>, rho_out normalized after tracing junk. Minimize for this fixed calibrated swap. No square root, postselection or maximization over channels.",
+  "relaxation": "Real Gram of W x W, W={I,M0,M1,M2,M3,X M0}, additionally M0 X at m=3; M3 is auxiliary at m=3. Identify moments by adjacent cancellations, cross-party commutation and simultaneous reversal. No within-party sorting. For m=3 add two PSD localizers of X(M1+M2) with Hermiticity equalities on local singleton words (including I) times opposite W.",
+  "interpretation": "The exact relaxed minimum is <= the physical fixed-map infimum, which is <= the fidelity of any displayed physical mixture. The numerical primal/dual pair estimates only the relaxation. A different extraction may do better.",
+  "analytic_comparator": "MATHEMATICAL_RESULTS.md sections 4-5, specialized to m=3,4. F >= max(0,1-min(C(a)*K_m*epsilon,sqrt(2)*(epsilon+2*sqrt(2)-beta))). a=sin(3*theta)/sin(theta); C(a)=max(2/(a*sqrt(1+a)),1/((1+a)^(3/2)-max(1+a,3*a-1))); C(1)=sqrt(2). K_3=2, K_4=1+3*cot(pi/8). Same mean score and squared fidelity. The analytic window and isometry can be selected; the SDP and physical strategies evaluate the fixed map specified above.",
+  "physical_comparator": "Flagged mixture of the ideal realization and one explicit strategy: deterministic outputs, odd winding, or Phi+ with local reflections cos(angle_i) Z + sin(angle_i) X, even i for Alice, odd i for Bob. The per-size direction is in site order. All scores and overlaps are evaluated on physical realizations.",
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "clarabel": "0.11.1"
+  },
+  "solver": {
+    "name": "Clarabel",
+    "threads": 1,
+    "absolute_relative_and_feasibility_tolerance": 1e-07,
+    "static_regularization_constant": 1e-07
+  },
+  "sources": [
+    "https://arxiv.org/abs/1307.7053",
+    "https://arxiv.org/abs/0803.4290"
+  ],
+  "runs": [
+    {
+      "m": 3,
+      "theta": 0.5235987755982988,
+      "beta": 2.598076211353316,
+      "integer_weights": [
+        [
+          3,
+          0,
+          -3
+        ],
+        [
+          3,
+          3,
+          0
+        ],
+        [
+          0,
+          3,
+          3
+        ]
+      ],
+      "psd_block_orders": [
+        49,
+        35,
+        35
+      ],
+      "real_moments": 1923,
+      "linear_equalities": 647,
+      "analytic_constants": {
+        "a": 2.0,
+        "C_a": 5.0980762113533125,
+        "K_m": 2.0,
+        "C_a_K_m": 10.196152422706625,
+        "C_1": 1.4142135623730951,
+        "detuning": 0.23035091339287428,
+        "branch_crossover_epsilon": 0.03709492755599312
+      },
+      "qubit_deformation_direction": [
+        0.0,
+        1.0,
+        0.8888888888888888,
+        0.5555555555555556,
+        0.4444444444444444,
+        0.1111111111111111
+      ],
+      "ideal_calibration": {
+        "normalization_error": 0.0,
+        "polar_hermiticity_max_abs": 1.0158006716707667e-15,
+        "mean_score": 2.5980762113533156,
+        "score_shortfall": 4.440892098500626e-16,
+        "min_eigenvalue_by_block": [
+          -3.255805500415701e-15,
+          -4.6123247780572075e-15,
+          -5.6588167332113886e-15
+        ],
+        "direct_F": 0.9999999999999998,
+        "direct_mean_score": 2.598076211353316,
+        "polynomial_error": 2.220446049250313e-16,
+        "output_trace_error": 2.220446049250313e-16
+      },
+      "points": [
+        {
+          "epsilon": 0.0,
+          "mean_score_threshold": 2.598076211353316,
+          "status": "Solved",
+          "iterations": 10,
+          "solve_seconds": 1.4510086,
+          "sdp_primal_F": 0.9999999210174543,
+          "sdp_dual_F": 1.000000016409508,
+          "absolute_primal_dual_gap": 9.539205381159377e-08,
+          "solver_primal_residual": 2.2207134584141363e-09,
+          "solver_dual_residual": 2.133118432173149e-09,
+          "normalization_error": 2.780380148337258e-09,
+          "polar_hermiticity_max_abs": 2.411933985868586e-10,
+          "mean_score": 2.5980762040306544,
+          "score_shortfall": 7.322661588204937e-09,
+          "min_eigenvalue_by_block": [
+            -2.767876241539003e-08,
+            -1.5441225914485008e-08,
+            -1.540869618752976e-08
+          ],
+          "physical_mixture": {
+            "F": 0.9999999999999998,
+            "mean_score": 2.598076211353316,
+            "alternative": "Phi+, angle_i=i*theta+(-2.2254732802521052e-08)*direction_i",
+            "alternative_weight": 0.0,
+            "alternative_score": 2.5980762113533156,
+            "alternative_F": 0.9999999999999993
+          },
+          "physical_minus_sdp_F": 7.898254550386952e-08,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.0,
+            "CHSH_window": 0.32576538582523307
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 1.0
+        },
+        {
+          "epsilon": 1e-05,
+          "mean_score_threshold": 2.598066211353316,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 1.6808281,
+          "sdp_primal_F": 0.9999752436256084,
+          "sdp_dual_F": 0.9999753031531655,
+          "absolute_primal_dual_gap": 5.9527557216831894e-08,
+          "solver_primal_residual": 4.255249463576453e-09,
+          "solver_dual_residual": 1.2827630019889795e-08,
+          "normalization_error": 9.056018712705338e-09,
+          "polar_hermiticity_max_abs": 4.01547239903266e-10,
+          "mean_score": 2.59806620658436,
+          "score_shortfall": 4.768955896850002e-09,
+          "min_eigenvalue_by_block": [
+            -2.2402208412148032e-08,
+            -8.761277498292307e-10,
+            -9.60508341609797e-10
+          ],
+          "physical_mixture": {
+            "F": 0.9999826647950021,
+            "mean_score": 2.598066211353316,
+            "alternative": "Phi+, angle_i=i*theta+(0.006058890074195199)*direction_i",
+            "alternative_weight": 0.9999999999555911,
+            "alternative_score": 2.5980662113533155,
+            "alternative_F": 0.9999826647950013
+          },
+          "physical_minus_sdp_F": 7.42116939367321e-06,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.00010196152422706625,
+            "CHSH_window": 0.3257795279608568
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.999898038475773
+        },
+        {
+          "epsilon": 0.0001,
+          "mean_score_threshold": 2.597976211353316,
+          "status": "Solved",
+          "iterations": 13,
+          "solve_seconds": 2.0566341,
+          "sdp_primal_F": 0.9997510401495656,
+          "sdp_dual_F": 0.9997511058226451,
+          "absolute_primal_dual_gap": 6.567307953009305e-08,
+          "solver_primal_residual": 5.0721413974905675e-09,
+          "solver_dual_residual": 1.5155679200492332e-08,
+          "normalization_error": 6.482592240786289e-13,
+          "polar_hermiticity_max_abs": 7.998490758609478e-12,
+          "mean_score": 2.5979762042599526,
+          "score_shortfall": 7.093363230126215e-09,
+          "min_eigenvalue_by_block": [
+            -2.076316077796976e-08,
+            2.005437806296151e-09,
+            2.0265273570397086e-09
+          ],
+          "physical_mixture": {
+            "F": 0.9998263357136804,
+            "mean_score": 2.597976211353316,
+            "alternative": "Phi+, angle_i=i*theta+(0.01917785344122013)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.597976211353316,
+            "alternative_F": 0.9998263357136804
+          },
+          "physical_minus_sdp_F": 7.529556411478566e-05,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.0010196152422706625,
+            "CHSH_window": 0.32590680718147036
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.9989803847577293
+        },
+        {
+          "epsilon": 0.001,
+          "mean_score_threshold": 2.597076211353316,
+          "status": "Solved",
+          "iterations": 13,
+          "solve_seconds": 2.0552296,
+          "sdp_primal_F": 0.9975096240167225,
+          "sdp_dual_F": 0.997509687880855,
+          "absolute_primal_dual_gap": 6.386413275993874e-08,
+          "solver_primal_residual": 4.969076342490422e-09,
+          "solver_dual_residual": 1.494769704326079e-08,
+          "normalization_error": 1.674216321134736e-12,
+          "polar_hermiticity_max_abs": 5.026471461277993e-10,
+          "mean_score": 2.597076205654455,
+          "score_shortfall": 5.6988609387076394e-09,
+          "min_eigenvalue_by_block": [
+            -2.9331954834231357e-08,
+            -6.960677053859902e-09,
+            -6.639016627305381e-09
+          ],
+          "physical_mixture": {
+            "F": 0.9982539874372983,
+            "mean_score": 2.597076211353316,
+            "alternative": "Phi+, angle_i=i*theta+(0.060831799436521436)*direction_i",
+            "alternative_weight": 0.9999999999995559,
+            "alternative_score": 2.5970762113533157,
+            "alternative_F": 0.9982539874372975
+          },
+          "physical_minus_sdp_F": 0.0007443634205758221,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.010196152422706625,
+            "CHSH_window": 0.32717959938760616
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.9898038475772933
+        },
+        {
+          "epsilon": 0.01,
+          "mean_score_threshold": 2.5880762113533162,
+          "status": "Solved",
+          "iterations": 16,
+          "solve_seconds": 2.368095,
+          "sdp_primal_F": 0.9751719299930743,
+          "sdp_dual_F": 0.9751719740103135,
+          "absolute_primal_dual_gap": 4.4017239186899815e-08,
+          "solver_primal_residual": 1.2608672529586393e-09,
+          "solver_dual_residual": 4.2767854951818825e-09,
+          "normalization_error": 1.3778533869412968e-11,
+          "polar_hermiticity_max_abs": 3.2262204019417595e-10,
+          "mean_score": 2.588076216554076,
+          "score_shortfall": 0.0,
+          "min_eigenvalue_by_block": [
+            1.294461617302882e-08,
+            7.775532111492675e-09,
+            1.1548992724626698e-08
+          ],
+          "physical_mixture": {
+            "F": 0.9822952963169456,
+            "mean_score": 2.5880762113533162,
+            "alternative": "Phi+, angle_i=i*theta+(0.1944458693357332)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.5880762113533162,
+            "alternative_F": 0.9822952963169456
+          },
+          "physical_minus_sdp_F": 0.0071233663238712275,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.10196152422706625,
+            "CHSH_window": 0.339907521448964
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.8980384757729337
+        },
+        {
+          "epsilon": 0.04,
+          "mean_score_threshold": 2.558076211353316,
+          "status": "Solved",
+          "iterations": 21,
+          "solve_seconds": 3.1929593,
+          "sdp_primal_F": 0.9018133881821522,
+          "sdp_dual_F": 0.9018134521790645,
+          "absolute_primal_dual_gap": 6.399691265812635e-08,
+          "solver_primal_residual": 2.6697351970464536e-10,
+          "solver_dual_residual": 9.788201707515507e-10,
+          "normalization_error": 1.2396972337569423e-11,
+          "polar_hermiticity_max_abs": 1.844737695932963e-10,
+          "mean_score": 2.5580762271982516,
+          "score_shortfall": 0.0,
+          "min_eigenvalue_by_block": [
+            4.5882155908630646e-08,
+            1.5868885583498155e-07,
+            1.9085663526623992e-07
+          ],
+          "physical_mixture": {
+            "F": 0.9283429555633791,
+            "mean_score": 2.558076211353316,
+            "alternative": "Phi+, angle_i=i*theta+(0.3963289117350731)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.558076211353316,
+            "alternative_F": 0.9283429555633791
+          },
+          "physical_minus_sdp_F": 0.026529567381226915,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.407846096908265,
+            "CHSH_window": 0.38233392832015684
+          },
+          "analytic_better_window": "CHSH_window",
+          "analytic_window_F_floor": 0.6176660716798432
+        }
+      ]
+    },
+    {
+      "m": 4,
+      "theta": 0.39269908169872414,
+      "beta": 2.3889551651687704,
+      "integer_weights": [
+        [
+          3,
+          -1,
+          1,
+          -3
+        ],
+        [
+          3,
+          3,
+          -1,
+          1
+        ],
+        [
+          -1,
+          3,
+          3,
+          -1
+        ],
+        [
+          1,
+          -1,
+          3,
+          3
+        ]
+      ],
+      "psd_block_orders": [
+        36
+      ],
+      "real_moments": 260,
+      "linear_equalities": 1,
+      "analytic_constants": {
+        "a": 2.414213562373095,
+        "C_a": 15.150740930607006,
+        "K_m": 8.242640687119286,
+        "C_a_K_m": 124.88211363462482,
+        "C_1": 1.4142135623730951,
+        "detuning": 0.4394719595774199,
+        "branch_crossover_epsilon": 0.005033755374096185
+      },
+      "qubit_deformation_direction": [
+        0.0,
+        0.0,
+        0.3,
+        0.7,
+        1.0,
+        1.0,
+        0.7,
+        0.3
+      ],
+      "ideal_calibration": {
+        "normalization_error": 0.0,
+        "polar_hermiticity_max_abs": 0.0,
+        "mean_score": 2.3889551651687704,
+        "score_shortfall": 0.0,
+        "min_eigenvalue_by_block": [
+          -3.1203975028489775e-15
+        ],
+        "direct_F": 0.9999999999999998,
+        "direct_mean_score": 2.3889551651687704,
+        "polynomial_error": 1.1102230246251565e-16,
+        "output_trace_error": 1.1102230246251565e-16
+      },
+      "points": [
+        {
+          "epsilon": 0.0,
+          "mean_score_threshold": 2.3889551651687704,
+          "status": "Solved",
+          "iterations": 14,
+          "solve_seconds": 0.2039746,
+          "sdp_primal_F": 0.9999998515578619,
+          "sdp_dual_F": 0.9999999314470153,
+          "absolute_primal_dual_gap": 7.988915351475612e-08,
+          "solver_primal_residual": 2.5904115490798667e-09,
+          "solver_dual_residual": 8.897250625342348e-10,
+          "normalization_error": 1.1619571971266396e-10,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.3889551627523975,
+          "score_shortfall": 2.4163728795656425e-09,
+          "min_eigenvalue_by_block": [
+            -1.0915725078746514e-08
+          ],
+          "physical_mixture": {
+            "F": 0.9999999999999922,
+            "mean_score": 2.3889551651687704,
+            "alternative": "Phi+, angle_i=i*theta+(1.1963967655310804e-07)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.3889551651687704,
+            "alternative_F": 0.9999999999999922
+          },
+          "physical_minus_sdp_F": 1.4844213036546705e-07,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.0,
+            "CHSH_window": 0.6215072055170678
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 1.0
+        },
+        {
+          "epsilon": 1e-05,
+          "mean_score_threshold": 2.3889451651687703,
+          "status": "Solved",
+          "iterations": 14,
+          "solve_seconds": 0.2044373,
+          "sdp_primal_F": 0.9997832684459156,
+          "sdp_dual_F": 0.9997833446717839,
+          "absolute_primal_dual_gap": 7.622586795097419e-08,
+          "solver_primal_residual": 3.867159024645389e-09,
+          "solver_dual_residual": 2.694759802638651e-09,
+          "normalization_error": 4.465571246115019e-10,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.388945161704138,
+          "score_shortfall": 3.46463213674042e-09,
+          "min_eigenvalue_by_block": [
+            -1.5685563410204423e-08
+          ],
+          "physical_mixture": {
+            "F": 0.999783415471287,
+            "mean_score": 2.3889451651687703,
+            "alternative": "Phi+, angle_i=i*theta+(-0.02081413415251244)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.3889451651687703,
+            "alternative_F": 0.999783415471287
+          },
+          "physical_minus_sdp_F": 1.4702537143307381e-07,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.0012488211363462483,
+            "CHSH_window": 0.6215213476526916
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.9987511788636537
+        },
+        {
+          "epsilon": 0.0001,
+          "mean_score_threshold": 2.38885516516877,
+          "status": "Solved",
+          "iterations": 14,
+          "solve_seconds": 0.212644,
+          "sdp_primal_F": 0.9978367600103073,
+          "sdp_dual_F": 0.9978367706242088,
+          "absolute_primal_dual_gap": 1.0613901535450054e-08,
+          "solver_primal_residual": 4.4343077151686815e-10,
+          "solver_dual_residual": 3.1100055633191335e-10,
+          "normalization_error": 1.8753887331968144e-12,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.388855164778675,
+          "score_shortfall": 3.900950673596526e-10,
+          "min_eigenvalue_by_block": [
+            -1.7994155220575575e-09
+          ],
+          "physical_mixture": {
+            "F": 0.9978385233395308,
+            "mean_score": 2.38885516516877,
+            "alternative": "Phi+, angle_i=i*theta+(0.06579402142574187)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.38885516516877,
+            "alternative_F": 0.9978385233395308
+          },
+          "physical_minus_sdp_F": 1.7633292235252895e-06,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.012488211363462481,
+            "CHSH_window": 0.6216486268733051
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.9875117886365375
+        },
+        {
+          "epsilon": 0.001,
+          "mean_score_threshold": 2.3879551651687705,
+          "status": "Solved",
+          "iterations": 15,
+          "solve_seconds": 0.2162899,
+          "sdp_primal_F": 0.9786684506170698,
+          "sdp_dual_F": 0.9786684607417893,
+          "absolute_primal_dual_gap": 1.0124719618254119e-08,
+          "solver_primal_residual": 5.689456156729618e-10,
+          "solver_dual_residual": 3.9244461473995543e-10,
+          "normalization_error": 1.5340839709665488e-11,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.387955164681215,
+          "score_shortfall": 4.875553294425572e-10,
+          "min_eigenvalue_by_block": [
+            -2.439840058212053e-09
+          ],
+          "physical_mixture": {
+            "F": 0.9788129564851841,
+            "mean_score": 2.3879551651687705,
+            "alternative": "Phi+, angle_i=i*theta+(-0.20724865069283752)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.3879551651687705,
+            "alternative_F": 0.9788129564851841
+          },
+          "physical_minus_sdp_F": 0.00014450586811431965,
+          "analytic_infidelity_terms": {
+            "retuned_window": 0.12488211363462481,
+            "CHSH_window": 0.622921419079441
+          },
+          "analytic_better_window": "retuned_window",
+          "analytic_window_F_floor": 0.8751178863653752
+        },
+        {
+          "epsilon": 0.01,
+          "mean_score_threshold": 2.3789551651687706,
+          "status": "Solved",
+          "iterations": 12,
+          "solve_seconds": 0.1809811,
+          "sdp_primal_F": 0.814645315348798,
+          "sdp_dual_F": 0.814645385052902,
+          "absolute_primal_dual_gap": 6.970410371121005e-08,
+          "solver_primal_residual": 4.254463430580586e-09,
+          "solver_dual_residual": 3.5814521407020194e-09,
+          "normalization_error": 6.485922909860165e-13,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.3789551620277596,
+          "score_shortfall": 3.1410110068463837e-09,
+          "min_eigenvalue_by_block": [
+            -1.7378577822508343e-08
+          ],
+          "physical_mixture": {
+            "F": 0.8235291438265566,
+            "mean_score": 2.3789551651687706,
+            "alternative": "Phi+, angle_i=i*theta+(-0.6332499120456367)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.3789551651687706,
+            "alternative_F": 0.8235291438265566
+          },
+          "physical_minus_sdp_F": 0.008883828477758593,
+          "analytic_infidelity_terms": {
+            "retuned_window": 1.2488211363462483,
+            "CHSH_window": 0.6356493411407989
+          },
+          "analytic_better_window": "CHSH_window",
+          "analytic_window_F_floor": 0.36435065885920115
+        },
+        {
+          "epsilon": 0.04,
+          "mean_score_threshold": 2.3489551651687703,
+          "status": "Solved",
+          "iterations": 13,
+          "solve_seconds": 0.1931571,
+          "sdp_primal_F": 0.516966789543347,
+          "sdp_dual_F": 0.5169668600063578,
+          "absolute_primal_dual_gap": 7.046301064850269e-08,
+          "solver_primal_residual": 7.030743403345453e-09,
+          "solver_dual_residual": 1.0568495609796455e-08,
+          "normalization_error": 5.274891634599044e-12,
+          "polar_hermiticity_max_abs": 0.0,
+          "mean_score": 2.3489551614070323,
+          "score_shortfall": 3.761738032181938e-09,
+          "min_eigenvalue_by_block": [
+            -2.378539558860242e-08
+          ],
+          "physical_mixture": {
+            "F": 0.5624541515935362,
+            "mean_score": 2.3489551651687703,
+            "alternative": "Phi+, angle_i=i*theta+(-1.1700964113133934)*direction_i",
+            "alternative_weight": 1.0,
+            "alternative_score": 2.3489551651687703,
+            "alternative_F": 0.5624541515935362
+          },
+          "physical_minus_sdp_F": 0.04548736205018922,
+          "analytic_infidelity_terms": {
+            "retuned_window": 4.995284545384993,
+            "CHSH_window": 0.6780757480119917
+          },
+          "analytic_better_window": "CHSH_window",
+          "analytic_window_F_floor": 0.32192425198800834
+        }
+      ]
+    }
+  ]
+}
